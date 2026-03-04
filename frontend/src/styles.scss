@@ -1,0 +1,42 @@
+/* ============================================================
+   styles.scss — Solo overrides globales que NO pueden ir en templates:
+   - p-password inner input (inputStyleClass necesita scope global)
+   - Autofill del navegador
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* p-password: el <input> interno se estiliza via inputStyleClass.
+   Debe estar en scope global porque PrimeNG renderiza fuera del componente.
+   !important necesario contra la especificidad del reset de PrimeNG. */
+.field-input-password {
+  border-radius: 9999px !important;
+  height: 3rem !important;
+  width: 100% !important;
+  padding: 0 3.5rem 0 1.25rem !important;
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* Anula el fondo de autofill que inyecta el navegador */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #1f2937 !important;
+  caret-color: #1f2937;
+}

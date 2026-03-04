@@ -1,0 +1,17 @@
+<div class="h-dvh bg-slate-100 flex flex-col">
+
+  <app-home-header [userName]="userName()" (logout)="onLogout()" />
+
+  <main class="flex-1 overflow-y-auto p-4">
+    @if (activeTab() === 'inventario') {
+      <app-inventory-schedule [items]="scheduleItems()" />
+    } @else if (activeTab() === 'marcado') {
+      <p class="text-center text-slate-400 text-sm pt-8">Marcado — Próximamente</p>
+    } @else if (activeTab() === 'traslado') {
+      <p class="text-center text-slate-400 text-sm pt-8">Traslado — Próximamente</p>
+    }
+  </main>
+
+  <app-bottom-nav [activeTab]="activeTab()" (tabChange)="activeTab.set($event)" />
+
+</div>

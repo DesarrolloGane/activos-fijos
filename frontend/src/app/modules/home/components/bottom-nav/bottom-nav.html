@@ -1,0 +1,18 @@
+<nav class="bottom-nav bg-white border-t border-slate-200 flex">
+
+  @for (tab of tabs; track tab.id) {
+    <button
+      type="button"
+      (click)="tabChange.emit(tab.id)"
+      [attr.aria-label]="tab.label"
+      [attr.aria-current]="activeTab() === tab.id ? 'page' : null"
+      class="flex-1 flex flex-col items-center justify-center gap-1 py-3 transition-colors duration-150 active:scale-95"
+      [class.text-gane-blue]="activeTab() === tab.id"
+      [class.text-slate-400]="activeTab() !== tab.id"
+    >
+      <i class="text-2xl" [class]="'pi ' + tab.icon"></i>
+      <span class="text-[10px] font-semibold">{{ tab.label }}</span>
+    </button>
+  }
+
+</nav>

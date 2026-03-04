@@ -1,0 +1,4 @@
+/* Safe area para el home indicator de iOS */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}

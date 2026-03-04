@@ -1,0 +1,43 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-full" novalidate autocomplete="on">
+
+  <!-- Campo Usuario -->
+  <div class="flex flex-col gap-1.5">
+    <label for="username" class="text-sm font-semibold text-gane-blue">Usuario</label>
+    <input pInputText id="username" formControlName="username" placeholder="Usuario" autocomplete="username"
+      inputmode="text" class="w-full h-12 rounded-full px-5" [class.border-red-500]="usernameInvalid" />
+    @if (usernameInvalid) {
+    <small class="text-xs text-red-500 pl-4">El usuario es requerido</small>
+    }
+  </div>
+
+  <!-- Campo Contraseña -->
+  <div class="flex flex-col gap-1.5">
+    <label for="password" class="text-sm font-semibold text-gane-blue">Contraseña</label>
+    <p-password inputId="password" formControlName="password" placeholder="Contraseña" [toggleMask]="true"
+      [feedback]="false" styleClass="w-full" inputStyleClass="field-input-password" autocomplete="current-password" />
+    @if (passwordInvalid) {
+    <small class="text-xs text-red-500 pl-4">La contraseña es requerida</small>
+    }
+  </div>
+
+  <!-- Recuérdame -->
+  <div class="flex items-center gap-2.5 pl-1">
+    <p-checkbox inputId="remember" formControlName="remember" [binary]="true" />
+    <label for="remember" class="text-sm text-gray-600 cursor-pointer select-none">
+      Recuérdame
+    </label>
+  </div>
+
+  <!-- Error de autenticación -->
+  @if (errorMessage()) {
+  <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-50 text-red-600 text-sm font-medium">
+    <i class="pi pi-exclamation-triangle shrink-0"></i>
+    {{ errorMessage() }}
+  </div>
+  }
+
+  <!-- Botón submit -->
+  <p-button type="submit" label="Iniciar sesión" [loading]="loading()"
+    styleClass="w-full rounded-full h-12 font-bold text-base active:scale-[.97] transition-transform duration-100" />
+
+</form>

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+
+/* @theme DEBE ir después de todos los @import (spec CSS) */
+@theme {
+  --color-gane-blue: #003087;
+  --color-gane-blue-dark: #002066;
+  --color-gane-blue-deeper: #001a4d;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}

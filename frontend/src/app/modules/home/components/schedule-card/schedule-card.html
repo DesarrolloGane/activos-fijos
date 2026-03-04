@@ -1,0 +1,20 @@
+<div class="bg-white rounded-xl overflow-hidden flex shadow-sm">
+
+  <!-- Barra de acento izquierda -->
+  <div class="w-1.5 bg-slate-300 shrink-0"></div>
+
+  <!-- Contenido -->
+  <div class="flex-1 px-3 py-2.5 flex flex-col gap-1">
+
+    <!-- Fila 1: etiquetas -->
+    <div class="flex items-center justify-between gap-1">
+      <span class="text-xs text-slate-400">Destino</span>
+      <span class="text-xs font-semibold text-slate-600 flex-1 text-center">{{ item().centroCosto }}</span>
+      <span class="text-xs text-slate-400">{{ fechaFormateada() }}</span>
+    </div>
+
+    <!-- Fila 2: dirección -->
+    <p class="text-sm font-bold text-slate-800 m-0">{{ item().destino }}</p>
+
+  </div>
+</div>
