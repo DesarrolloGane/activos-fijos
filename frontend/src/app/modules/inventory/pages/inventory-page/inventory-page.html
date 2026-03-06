@@ -44,8 +44,9 @@
 
   <!-- FABs -->
   <div class="fixed bottom-20 right-4 flex flex-col gap-3">
-    <button type="button" aria-label="Guardar"
-      class="w-14 h-14 rounded-full bg-[#0047B3] flex items-center justify-center shadow-lg active:scale-90 transition-transform duration-100">
+    <button type="button" aria-label="Guardar" (click)="showSaveModal.set(true)"
+      class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-all duration-100"
+      [class]="canSave() ? 'bg-[#0047B3]' : 'bg-slate-300'">
       <i class="pi pi-save text-white text-xl"></i>
     </button>
     <button type="button" aria-label="Escanear" (click)="showScanner.set(true)"
@@ -85,4 +86,26 @@
 <!-- Item detail modal (view) -->
 @if (viewedItem()) {
 <app-scan-result-modal mode="view" [item]="viewedItem()!" (close)="onViewModalClose()" />
+}
+
+<!-- Inventory save modal -->
+@if (showSaveModal()) {
+<app-inventory-save-modal
+  [pendientes]="pendientes()"
+  [canSave]="canSave()"
+  (saved)="onInventorySaved($event)"
+  (close)="showSaveModal.set(false)" />
+}
+
+<!-- Success overlay — transición al home -->
+@if (showSuccessOverlay()) {
+<div class="fixed inset-0 z-[500] flex flex-col items-center justify-center gap-5 success-overlay">
+  <div class="success-circle">
+    <i class="pi pi-check text-white" style="font-size: 2.25rem;"></i>
+  </div>
+  <div class="success-label text-center">
+    <p class="text-white text-xl font-bold m-0">¡Inventario guardado!</p>
+    <p class="text-white/70 text-sm m-0 mt-1">Regresando al inicio...</p>
+  </div>
+</div>
 }

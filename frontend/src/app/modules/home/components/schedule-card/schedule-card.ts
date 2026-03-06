@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router } from '@angular/router';
 
 import { ScheduleItem } from '../../domain/models/inventory.model';
+import { InventoryStateService } from '../../../../core/services/inventory-state.service';
 
 @Component({
   selector: 'app-schedule-card',
@@ -12,8 +13,13 @@ import { ScheduleItem } from '../../domain/models/inventory.model';
 })
 export class ScheduleCardComponent {
   private readonly router = inject(Router);
+  private readonly inventoryState = inject(InventoryStateService);
 
   readonly item = input.required<ScheduleItem>();
+
+  protected readonly isCompleted = computed(() =>
+    this.inventoryState.isCompleted(this.item().id)
+  );
 
   protected readonly fechaFormateada = computed(() => {
     const d = this.item().fecha;

@@ -1,0 +1,53 @@
+<!-- Backdrop -->
+<div class="fixed inset-0 z-[200] flex flex-col justify-end" (click)="onClose()">
+
+  <!-- Bottom sheet -->
+  <div class="save-modal-sheet bg-white rounded-t-3xl w-full max-h-[90dvh] flex flex-col"
+    (click)="$event.stopPropagation()">
+
+    <!-- Handle bar -->
+    <div class="flex justify-center pt-3 pb-1 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center">
+          <i class="pi pi-clipboard text-[#0047B3] text-base"></i>
+        </div>
+        <p class="text-sm font-bold text-slate-800 m-0">Observación de Inventario</p>
+      </div>
+      <p-button icon="pi pi-times" [text]="true" [rounded]="true" severity="secondary" (click)="onClose()"
+        aria-label="Cerrar" size="small" />
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 min-h-0 overflow-y-auto px-5 py-4 flex flex-col gap-4">
+
+      <!-- Alerta de ítems pendientes -->
+      @if (!canSave()) {
+      <p-message severity="warn"
+        [text]="'Faltan ' + pendientes() + ' objeto' + (pendientes() === 1 ? '' : 's') + ' por escanear'" />
+      }
+
+      <!-- Textarea -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-medium text-slate-400 uppercase tracking-wide">
+          Observación
+        </label>
+        <textarea pTextarea rows="6" autoResize="false" placeholder="Escribe aquí las observaciones del inventario..."
+          class="w-full resize-none text-sm" [ngModel]="observacion()" (ngModelChange)="observacion.set($event)">
+        </textarea>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="px-5 pb-safe-bottom pt-3 shrink-0 border-t border-slate-100">
+      <p-button label="Guardar Observación" [disabled]="!canSubmit()"
+        styleClass="w-full h-11 justify-center save-gradient-btn" (click)="onSave()" />
+    </div>
+
+  </div>
+</div>

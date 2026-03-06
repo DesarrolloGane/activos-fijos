@@ -2,7 +2,8 @@
   (click)="navigate()">
 
   <!-- Barra de acento izquierda -->
-  <div class="w-1.5 bg-slate-300 shrink-0"></div>
+  <div class="w-1.5 shrink-0 transition-colors duration-500"
+       [class]="isCompleted() ? 'bg-green-400' : 'bg-slate-300'"></div>
 
   <!-- Contenido -->
   <div class="flex-1 px-3 py-2.5 flex flex-col gap-1">
