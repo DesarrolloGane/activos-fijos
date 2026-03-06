@@ -21,7 +21,9 @@ export class HomePageComponent {
   private readonly router = inject(Router);
 
   protected readonly userName = computed(() => this.authService.currentUser()?.nombre ?? 'Usuario');
-  protected readonly activeTab = signal<BottomNavTab>('inventario');
+  protected readonly activeTab = signal<BottomNavTab>(
+    ((window.history.state as Record<string, unknown>)['activeTab'] as BottomNavTab) ?? 'inventario'
+  );
   protected readonly scheduleItems = signal<ScheduleItem[]>(INVENTORY_SCHEDULE_MOCK);
 
   protected onLogout(): void {

@@ -27,6 +27,7 @@ export class AuthService {
           id: found.id,
           username: found.username,
           nombre: found.nombre,
+          cargo: found.cargo,
           rol: found.rol
         };
 

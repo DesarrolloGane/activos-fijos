@@ -1,0 +1,48 @@
+<div class="fixed inset-0 z-[100] flex flex-col bg-black">
+
+  <!-- Header -->
+  <header class="scanner-header-gradient relative flex items-center px-4 h-14 shrink-0">
+    <button type="button" (click)="onClose()" aria-label="Volver"
+      class="w-10 h-10 flex items-center justify-center z-10">
+      <i class="pi pi-chevron-left text-white text-xl"></i>
+    </button>
+    <span class="text-white font-semibold text-base ml-3">
+      {{ title() }}
+    </span>
+    <i class="pi pi-barcode text-white text-xl ml-auto z-10"></i>
+  </header>
+
+  <!-- Cámara -->
+  <div class="relative flex-1 flex items-center justify-center overflow-hidden">
+
+    @if (error()) {
+    <div class="flex flex-col items-center justify-center gap-4 px-8 text-center">
+      <i class="pi pi-exclamation-circle text-white/60 text-5xl"></i>
+      <p class="text-white/80 text-sm leading-relaxed">{{ error() }}</p>
+      <button type="button" (click)="onClose()"
+        class="px-6 py-2.5 rounded-full bg-white/20 text-white text-sm font-semibold">
+        Volver
+      </button>
+    </div>
+    } @else {
+    <video #videoEl autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
+
+    <div class="scan-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+    </div>
+
+    <!-- Botón de captura encima del video -->
+    <!-- <div class="absolute bottom-0 left-0 right-0 scanner-footer-safe flex justify-center pt-6">
+        <button type="button" aria-label="Escanear"
+          class="w-16 h-16 rounded-full bg-[#0066cc]/50 backdrop-blur-sm border border-white/30 flex items-center justify-center active:scale-90 transition-transform duration-100">
+          <i class="pi pi-camera text-white text-2xl"></i>
+        </button>
+      </div> -->
+    }
+
+  </div>
+
+</div>

@@ -1,0 +1,87 @@
+<!-- Backdrop -->
+<div class="fixed inset-0 z-[200] flex flex-col justify-end" (click)="onClose()">
+
+  <!-- Bottom sheet -->
+  <div class="scan-result-sheet bg-white rounded-t-3xl w-full max-h-[90dvh] flex flex-col"
+    (click)="$event.stopPropagation()">
+
+    <!-- Handle bar -->
+    <div class="flex justify-center pt-3 pb-1 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center">
+          <i class="pi pi-desktop text-[#0047B3] text-base"></i>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-800 m-0 leading-tight">{{ item().nombre }}</p>
+          <p class="text-xs text-slate-400 m-0">TAG: {{ item().tag }}</p>
+        </div>
+      </div>
+      <p-button icon="pi pi-times" [text]="true" [rounded]="true" severity="secondary" (click)="onClose()"
+        aria-label="Cerrar" size="small" />
+    </div>
+
+    <!-- Fields — scrollable -->
+    <div class="flex-1 min-h-0 overflow-y-auto px-5 py-4">
+      <div class="flex flex-col gap-0 divide-y divide-slate-100">
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">TAG</span>
+          <span class="text-sm font-semibold text-slate-700">{{ item().tag }}</span>
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Ubicación</span>
+          <span class="text-sm text-slate-700">{{ item().ubicacion }}</span>
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">ID</span>
+          <span class="text-sm text-slate-700">{{ item().id }}</span>
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Serie</span>
+          <span class="text-sm text-slate-700">{{ item().serial }}</span>
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Clase</span>
+          <p-tag [value]="item().clase" severity="secondary" />
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Tipo</span>
+          <p-tag [value]="item().tipo" severity="info" />
+        </div>
+
+        <div class="flex justify-between items-center py-3">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Responsable</span>
+          <div class="flex items-center gap-2.5">
+            <div class="text-right">
+              <p class="text-sm font-semibold text-slate-700 m-0 leading-tight">{{ currentUser()?.nombre }}</p>
+              <p class="text-xs text-slate-400 m-0">{{ currentUser()?.cargo }}</p>
+            </div>
+            <p-avatar [label]="currentUser()?.nombre?.[0]?.toUpperCase()" shape="circle" size="normal"
+              styleClass="avatar-user" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="px-5 pb-safe-bottom pt-3 flex flex-col gap-2.5 shrink-0 border-t border-slate-100">
+      <p-button label="Añadir Observación" [outlined]="true" severity="primary" styleClass="w-full h-11 justify-center"
+        (click)="onAddObservation()" />
+      @if (mode() === 'scan') {
+      <p-button label="Guardar" styleClass="w-full h-11 justify-center confirm-gradient-btn" (click)="onConfirm()" />
+      }
+    </div>
+
+  </div>
+</div>

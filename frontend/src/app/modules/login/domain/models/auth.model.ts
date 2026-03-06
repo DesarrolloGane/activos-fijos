@@ -8,6 +8,7 @@ export interface AuthUser {
   id: number;
   username: string;
   nombre: string;
+  cargo: string;
   rol: 'ADMIN' | 'USER';
 }
 

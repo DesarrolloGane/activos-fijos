@@ -1,0 +1,29 @@
+<div class="bg-white rounded-xl overflow-hidden flex shadow-sm active:scale-[0.98] transition-transform duration-100 cursor-pointer"
+     (click)="itemClick.emit(item())">
+
+  <!-- Barra de acento izquierda — color por status -->
+  <div class="w-1.5 shrink-0" [class]="accentColor()"></div>
+
+  <!-- Contenido -->
+  <div class="flex-1 px-3 py-3 flex items-center gap-3">
+
+    <!-- Icono del activo -->
+    <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
+      <i class="pi pi-desktop text-slate-500 text-lg"></i>
+    </div>
+
+    <!-- Datos -->
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-semibold text-slate-800 truncate m-0">{{ item().nombre }}</p>
+      <p class="text-xs text-slate-400 m-0">TAG: {{ item().tag }}</p>
+      <div class="flex items-center gap-1 mt-0.5">
+        <i class="pi pi-map-marker text-slate-400 text-xs"></i>
+        <span class="text-xs text-slate-400 truncate">{{ item().ubicacion }}</span>
+      </div>
+    </div>
+
+    <!-- Badge de estado -->
+    <p-tag [value]="statusLabel()" [severity]="tagSeverity()" />
+
+  </div>
+</div>

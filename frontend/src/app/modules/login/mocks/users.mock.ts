@@ -4,8 +4,9 @@ export const USERS_MOCK: MockUser[] = [
   {
     id: 1,
     username: 'admin',
-    password: '1234',
-    nombre: 'Carlos Administrador',
+    password: 'admin',
+    nombre: 'Christian Hoyos',
+    cargo: 'Administrador',
     rol: 'ADMIN'
   },
   {
@@ -13,6 +14,7 @@ export const USERS_MOCK: MockUser[] = [
     username: 'usuario',
     password: '1234',
     nombre: 'Juan Usuario',
+    cargo: 'Analista',
     rol: 'USER'
   }
 ];

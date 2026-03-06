@@ -1,0 +1,88 @@
+<div class="h-dvh bg-slate-100 flex flex-col">
+
+  <!-- Header -->
+  <header class="inventory-header-gradient relative flex items-center px-4 h-14 shrink-0">
+    <button type="button" (click)="goBack()" aria-label="Volver"
+      class="w-10 h-10 flex items-center justify-center z-10">
+      <i class="pi pi-chevron-left text-white text-xl"></i>
+    </button>
+    <span class="text-white font-semibold text-base ml-3">
+      {{ centroCosto() }}
+    </span>
+  </header>
+
+  <!-- Definición del gradiente SVG — referenciado por p-knob -->
+  <svg width="0" height="0" class="absolute">
+    <defs>
+      <linearGradient id="knobGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0047B3" />
+        <stop offset="100%" stop-color="#009DFF" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Knob estático — no scrollea -->
+  <div class="bg-white mx-4 mt-4 mb-2 rounded-2xl p-6 flex flex-col items-center shadow-sm shrink-0">
+    <div class="relative">
+      <p-knob [ngModel]="knobValue" [max]="total()" [readonly]="true" [size]="120" valueColor="url(#knobGradient)"
+        rangeColor="#e2e8f0" [strokeWidth]="8" [showValue]="false" />
+      <div class="absolute inset-0 flex items-center justify-center">
+        <span class="text-3xl font-bold text-slate-800">{{ faltantes() }}</span>
+      </div>
+    </div>
+    <span class="text-sm text-slate-500 mt-1">Objetos Restantes</span>
+  </div>
+
+  <!-- Lista de ítems scrolleable -->
+  <main class="flex-1 min-h-0 overflow-y-auto">
+    <div class="flex flex-col gap-3 px-4 pb-4">
+      @for (item of items(); track item.id) {
+      <app-inventory-item-card [item]="item" (itemClick)="onItemClick($event)" />
+      }
+    </div>
+  </main>
+
+  <!-- FABs -->
+  <div class="fixed bottom-20 right-4 flex flex-col gap-3">
+    <button type="button" aria-label="Guardar"
+      class="w-14 h-14 rounded-full bg-[#0047B3] flex items-center justify-center shadow-lg active:scale-90 transition-transform duration-100">
+      <i class="pi pi-save text-white text-xl"></i>
+    </button>
+    <button type="button" aria-label="Escanear" (click)="showScanner.set(true)"
+      class="w-14 h-14 rounded-full bg-[#0047B3] flex items-center justify-center shadow-lg active:scale-90 transition-transform duration-100">
+      <i class="pi pi-qrcode text-white text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Bottom nav -->
+  <app-bottom-nav [activeTab]="activeTab()" (tabChange)="onTabChange($event)" />
+
+</div>
+
+<!-- Scan toast feedback -->
+@if (scanToast()) {
+<div class="fixed top-4 left-4 right-4 z-[300] flex justify-center pointer-events-none">
+  <div class="scan-toast flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg max-w-sm w-full"
+       [class]="scanToast()!.type === 'error' ? 'scan-toast-error' : 'scan-toast-warn'">
+    <i class="pi text-lg shrink-0"
+       [class]="scanToast()!.type === 'error' ? 'pi-times-circle' : 'pi-exclamation-triangle'"></i>
+    <span class="text-sm font-medium leading-snug">{{ scanToast()!.message }}</span>
+  </div>
+</div>
+}
+
+<!-- Scanner overlay -->
+@if (showScanner()) {
+<app-scanner-overlay title="Inventario - Escáner" (scanned)="onScanned($event)" (close)="showScanner.set(false)" />
+}
+
+<!-- Scan result modal (post-scan) -->
+@if (scannedItem()) {
+<app-scan-result-modal mode="scan" [item]="scannedItem()!" (confirmed)="onScanConfirmed()"
+  (close)="onScanModalClose()" />
+}
+
+<!-- Item detail modal (view) -->
+@if (viewedItem()) {
+<app-scan-result-modal mode="view" [item]="viewedItem()!" (close)="onViewModalClose()" />
+}

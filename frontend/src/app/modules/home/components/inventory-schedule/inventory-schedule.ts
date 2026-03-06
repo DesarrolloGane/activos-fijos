@@ -3,7 +3,7 @@ import { InputTextModule } from 'primeng/inputtext';
 
 import { ScheduleItem, ScheduleGroup } from '../../domain/models/inventory.model';
 import { ScheduleCardComponent } from '../schedule-card/schedule-card';
-import { ScannerOverlayComponent } from '../scanner-overlay/scanner-overlay';
+import { ScannerOverlayComponent } from '../../../../shared/components/scanner-overlay/scanner-overlay';
 
 @Component({
   selector: 'app-inventory-schedule',

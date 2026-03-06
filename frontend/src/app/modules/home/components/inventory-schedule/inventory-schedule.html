@@ -68,5 +68,5 @@
 </div>
 
 @if (showScanner()) {
-  <app-scanner-overlay (scanned)="onScanned($event)" (close)="showScanner.set(false)" />
+  <app-scanner-overlay title="Destino - Escáner" (scanned)="onScanned($event)" (close)="showScanner.set(false)" />
 }

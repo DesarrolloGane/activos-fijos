@@ -16,6 +16,13 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'inventario/:id',
+    loadComponent: () =>
+      import('./modules/inventory/pages/inventory-page/inventory-page').then(
+        m => m.InventoryPageComponent
+      )
+  },
+  {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
