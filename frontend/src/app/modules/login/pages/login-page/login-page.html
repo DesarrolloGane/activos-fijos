@@ -1,21 +1,21 @@
-<div class="page-wrapper">
-  <div class="w-full max-w-[380px] flex flex-col items-center gap-8">
+<div class="login-wrapper">
 
-    <!-- Logo -->
-    <img src="/assets/images/logo-login.png" alt="Gane ¡Te facilita la vida!" class="w-[200px] h-auto object-contain"
-      loading="eager" decoding="async" />
-
-    <!-- Título + separador -->
-    <div class="w-full flex flex-col items-center gap-3">
-      <h1 class="text-2xl font-bold text-gane-blue text-center tracking-tight m-0">
-        Activos Fijos
-      </h1>
-      <div class="w-full h-0.5 bg-gane-blue"></div>
+  <!-- Sección superior: fondo + logo + título -->
+  <div class="login-top">
+    <div class="flex flex-col items-center gap-6 w-full max-w-[320px] px-6">
+      <img src="/assets/images/logo-login.png" alt="Gane ¡Te facilita la vida!"
+        class="w-52 h-auto object-contain" loading="eager" decoding="async" />
+      <div class="w-full flex flex-col items-center gap-3">
+        <h1 class="text-2xl font-bold text-white text-center tracking-tight m-0">Activos Fijos</h1>
+        <div class="w-full h-px bg-white/50"></div>
+      </div>
     </div>
-
-    <!-- Formulario de login — w-full para alinear con el divider -->
-    <app-login-form class="w-full" [loading]="loading()" [errorMessage]="errorMessage()"
-      (submitted)="onLogin($event)" />
-
   </div>
+
+  <!-- Tarjeta inferior: formulario -->
+  <div class="login-card">
+<app-login-form class="w-full" [loading]="loading()" [errorMessage]="errorMessage()"
+      (submitted)="onLogin($event)" />
+  </div>
+
 </div>

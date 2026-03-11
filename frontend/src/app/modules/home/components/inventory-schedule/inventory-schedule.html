@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-4">
 
   <!-- Título -->
-  <h2 class="text-lg font-bold text-gane-blue m-0">Programación Inventario</h2>
+  <!-- <h2 class="text-lg font-bold text-gane-blue m-0">Programación Inventario</h2> -->
 
   <!-- Barra de búsqueda -->
   <div class="relative w-full">
@@ -12,7 +12,8 @@
     <!-- Iconos dentro del input -->
     <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-1 pr-2">
       <button type="button" (click)="showScanner.set(true)"
-        class="w-8 h-8 flex items-center justify-center text-slate-400 active:text-gane-blue transition-colors duration-150" aria-label="Escanear QR">
+        class="w-8 h-8 flex items-center justify-center text-slate-400 active:text-gane-blue transition-colors duration-150"
+        aria-label="Escanear QR">
         <i class="pi pi-qrcode text-base"></i>
       </button>
       <div class="w-px h-4 bg-slate-300"></div>
@@ -50,11 +51,12 @@
   @for (group of groups(); track group.fecha.getTime()) {
   <div class="flex flex-col gap-2">
 
-    <h3 class="text-sm font-bold text-gane-blue m-0">
+    <h3 class="text-sm m-0 flex items-baseline gap-1.5">
       @if (group.esHoy) {
-      Hoy: {{ formatDate(group.fecha) }}
+      <span class="font-bold text-slate-800">Hoy:</span>
+      <span class="font-medium text-slate-400">{{ formatDate(group.fecha) }}</span>
       } @else {
-      {{ formatDate(group.fecha) }}:
+      <span class="font-medium text-slate-400">{{ formatDate(group.fecha) }}</span>
       }
     </h3>
 
@@ -68,5 +70,5 @@
 </div>
 
 @if (showScanner()) {
-  <app-scanner-overlay title="Destino - Escáner" (scanned)="onScanned($event)" (close)="showScanner.set(false)" />
+<app-scanner-overlay title="Destino - Escáner" (scanned)="onScanned($event)" (close)="showScanner.set(false)" />
 }

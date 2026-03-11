@@ -1,13 +1,27 @@
-/* login-page.scss — Solo lo que Tailwind no puede expresar */
-
-.page-wrapper {
+.login-wrapper {
   min-height: 100dvh;
   background-image: url('/assets/images/bg-login.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-top {
+  flex: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 2rem;
+  padding: 2rem;
+  width: 100%;
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 1.75rem 1.75rem 0 0;
+  padding: 2rem 2rem 3rem;
+  width: 100%;
 }

@@ -10,16 +10,16 @@ export const INVENTORY_SCHEDULE_MOCK: ScheduleItem[] = [
     centroCosto: 'Centro de costo 2',
     fecha: hoy
   },
-  // {
-  //   id: 2,
-  //   destino: '10914 - CL 66 A 1A6 33 PLAZAS ROJAS',
-  //   centroCosto: 'Centro de costo 3',
-  //   fecha: enUnaSemana
-  // },
-  // {
-  //   id: 3,
-  //   destino: '10915 - CL 66 A 1A6 33 PLAZAS AZULES',
-  //   centroCosto: 'Centro de costo 4',
-  //   fecha: enUnaSemana
-  // }
+  {
+    id: 2,
+    destino: '10914 - CL 66 A 1A6 33 PLAZAS ROJAS',
+    centroCosto: 'Centro de costo 3',
+    fecha: enUnaSemana
+  },
+  {
+    id: 3,
+    destino: '10915 - CL 66 A 1A6 33 PLAZAS AZULES',
+    centroCosto: 'Centro de costo 4',
+    fecha: enUnaSemana
+  }
 ];

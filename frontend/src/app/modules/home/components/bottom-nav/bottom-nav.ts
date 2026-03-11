@@ -20,8 +20,8 @@ export class BottomNavComponent {
   readonly tabChange = output<BottomNavTab>();
 
   protected readonly tabs: NavTab[] = [
-    { id: 'inventario', label: 'Inventario', icon: 'pi-list'             },
-    { id: 'marcado',    label: 'Marcado',    icon: 'pi-tag'              },
-    { id: 'traslado',   label: 'Traslado',   icon: 'pi-arrow-right-arrow-left' }
+    { id: 'inventario', label: 'Inventario', icon: 'pi-list' },
+    { id: 'marcado', label: 'Marcado', icon: 'pi-tag' },
+    { id: 'traslado', label: 'Traslado', icon: 'pi-arrow-right-arrow-left' }
   ];
 }
